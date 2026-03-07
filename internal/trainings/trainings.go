@@ -12,15 +12,16 @@ import (
 
 type Training struct {
 	// TODO: добавить поля
-Steps int //количество шагов, проделанных за тренировку.
-TrainingType string // тип тренировки(бег или ходьба).
-Duration time.Duration // длительность тренировки.
-personaldata.Personal // встроенная структура Personal из пакета personaldata, у которой есть метод Print().
+	Steps                 int           //количество шагов, проделанных за тренировку.
+	TrainingType          string        // тип тренировки(бег или ходьба).
+	Duration              time.Duration // длительность тренировки.
+	personaldata.Personal               // встроенная структура Personal из пакета personaldata, у которой есть метод Print().
 }
-//метод Parse, который принимает строку с данными о тренировке, парсит ее и заполняет поля структуры Training. Строка будет в формате: "количество шагов,тип тренировки,длительность". Например: "10000,Ходьба,1h30m".
+
+// метод Parse, который принимает строку с данными о тренировке, парсит ее и заполняет поля структуры Training. Строка будет в формате: "количество шагов,тип тренировки,длительность". Например: "10000,Ходьба,1h30m".
 func (t *Training) Parse(datastring string) (err error) {
 	// TODO: реализовать функцию
-    data := strings.Split(datastring, ",")
+	data := strings.Split(datastring, ",")
 
 	if len(data) != 3 {
 		return fmt.Errorf("invalid input format") // проверяем, что строка содержит ровно 3 части, разделенные запятыми
@@ -46,7 +47,7 @@ func (t *Training) Parse(datastring string) (err error) {
 	return nil
 }
 
-//метод ActionInfo, который возвращает строку с информацией о тренировке, включая тип тренировки, длительность, дистанцию, скорость и количество сожженных калорий.
+// метод ActionInfo, который возвращает строку с информацией о тренировке, включая тип тренировки, длительность, дистанцию, скорость и количество сожженных калорий.
 func (t Training) ActionInfo() (string, error) {
 	// TODO: реализовать функцию
 	distance := spentenergy.Distance(t.Steps, t.Height)

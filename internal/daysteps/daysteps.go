@@ -13,9 +13,9 @@ import (
 
 type DaySteps struct {
 	// TODO: добавить поля
-Steps int // количество шагов.
-Duration time.Duration // длительность прогулки.
-personaldata.Personal // встроенная структура Personal из пакета personaldata, у которой есть метод Print().
+	Steps                 int           // количество шагов.
+	Duration              time.Duration // длительность прогулки.
+	personaldata.Personal               // встроенная структура Personal из пакета personaldata, у которой есть метод Print().
 }
 
 // Parse принимает строку в формате "количество шагов, длительность прогулки" и заполняет поля структуры DaySteps.
@@ -40,7 +40,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	if duration <= 0 {
 		return errors.New("invalid duration")
 	}
-	
+
 	ds.Steps = steps
 	ds.Duration = duration
 
@@ -53,15 +53,15 @@ func (ds DaySteps) ActionInfo() (string, error) {
 	distance := spentenergy.Distance(ds.Steps, ds.Height)
 
 	calories, err := spentenergy.WalkingSpentCalories(
-		ds.Steps, 
-		ds.Weight, 
-		ds.Height, 
+		ds.Steps,
+		ds.Weight,
+		ds.Height,
 		ds.Duration)
 
 	if err != nil {
 		return "", err
 	}
-	
+
 	result := fmt.Sprintf(
 		"Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n",
 		ds.Steps,

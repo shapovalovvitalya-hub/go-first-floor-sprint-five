@@ -16,16 +16,16 @@ const (
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 	// TODO: реализовать функцию
 	if steps <= 0 {
-		return 0, errors.New("You must specify a number of steps greater than 0") //необходимо указать количество шагов, большее 0
+		return 0, errors.New("you must specify a number of steps greater than 0") //необходимо указать количество шагов, большее 0
 	}
 	if weight <= 0 {
-		return 0, errors.New("You must specify a weight greater than 0") //необходимо указать вес, больше 0
+		return 0, errors.New("you must specify a weight greater than 0") //необходимо указать вес, больше 0
 	}
 	if height <= 0 {
-		return 0, errors.New("You must specify a height greater than 0") //необходимо указать рост, больше 0
+		return 0, errors.New("you must specify a height greater than 0") //необходимо указать рост, больше 0
 	}
 	if duration <= 0 {
-		return 0, errors.New("You must specify a duration greater than 0") //необходимо указать продолжительность тренировки, большую 0
+		return 0, errors.New("you must specify a duration greater than 0") //необходимо указать продолжительность тренировки, большую 0
 	}
 	// Рассчитываем среднюю скорость
 	speed := MeanSpeed(steps, height, duration)
@@ -39,16 +39,16 @@ func WalkingSpentCalories(steps int, weight, height float64, duration time.Durat
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 	// TODO: реализовать функцию
 	if steps <= 0 {
-		return 0, errors.New("You must specify a number of steps greater than 0") //необходимо указать количество шагов, большее 0
+		return 0, errors.New("you must specify a number of steps greater than 0") //необходимо указать количество шагов, большее 0
 	}
 	if weight <= 0 {
-		return 0, errors.New("You must specify a weight greater than 0") //необходимо указать вес, больше 0
+		return 0, errors.New("you must specify a weight greater than 0") //необходимо указать вес, больше 0
 	}
 	if height <= 0 {
-		return 0, errors.New("You must specify a height greater than 0") //необходимо указать рост, больше 0
+		return 0, errors.New("you must specify a height greater than 0") //необходимо указать рост, больше 0
 	}
 	if duration <= 0 {
-		return 0, errors.New("You must specify a duration greater than 0") //необходимо указать продолжительность тренировки, большую 0
+		return 0, errors.New("you must specify a duration greater than 0") //необходимо указать продолжительность тренировки, большую 0
 	}
 
 	// Рассчитываем среднюю скорость
@@ -66,18 +66,17 @@ func RunningSpentCalories(steps int, weight, height float64, duration time.Durat
 func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
 	// TODO: реализовать функцию
 	if duration <= 0 {
-	return 0
-}
-	hours := duration.Hours() // конвертируем продолжительность в часы
+		return 0
+	}
+	hours := duration.Hours()       // конвертируем продолжительность в часы
 	dist := Distance(steps, height) // рассчитываем среднюю скорость, деля расстояние на время
-	return dist / hours 
+	return dist / hours
 }
 
 func Distance(steps int, height float64) float64 {
 	// TODO: реализовать функцию
 	// рассчитываем длину шага на основе роста и коэффициента
-	stepLength := height * stepLengthCoefficient 
+	stepLength := height * stepLengthCoefficient
 	// рассчитываем расстояние в километрах, умножая длину шага на количество шагов и деля на количество метров в километре
-	return (stepLength * float64(steps)) / float64(mInKm) 
+	return (stepLength * float64(steps)) / mInKm
 }
-	
